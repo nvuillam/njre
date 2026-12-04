@@ -1,0 +1,4 @@
+# Valid links rejected for automated clients (bot protection / rate limits)
+^https://www\.npmjs\.com/package/njre
+^https://github\.com/nvuillam/njre/stargazers
+^https://github\.com/nvuillam/njre/blob/main/docs/github-dependents-info\.md

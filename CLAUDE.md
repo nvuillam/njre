@@ -17,7 +17,7 @@ njre downloads a JRE/JDK from the Adoptium API, verifies its SHA-256 checksum an
 
 ## Implementation notes
 
-- Node.js >= 18, CommonJS. Only 2 runtime dependencies (`tar`, `yauzl` for archive extraction); HTTP is done with the built-in `https`/`http`/`tls` modules - do not add HTTP client dependencies.
+- Node.js >= 22, CommonJS. Only 2 runtime dependencies (`tar`, `yauzl` for archive extraction); HTTP is done with the built-in `https`/`http`/`tls` modules - do not add HTTP client dependencies.
 - Proxy support (HTTPS_PROXY / HTTP_PROXY / NO_PROXY, checked per request at runtime) is hand-rolled in `lib/install.js`: `getProxyFor()` reads the environment, `connectThroughProxy()` opens an HTTP CONNECT tunnel (with Basic auth from the proxy URL userinfo), and `httpsGet()` runs the TLS request over it. When tunneling, `agent: false` is required for `createConnection` to be honored.
 - Download flow: Adoptium API URL → manual redirect(s) to the binary URL → download `<binary>.sha256.txt` then the binary (following redirects, e.g. github.com → release-assets.githubusercontent.com) → checksum verification → move next to `installPath` → extraction into a `jre` folder.
 - Debug logs use `util.debuglog("njre")`, enabled with `NODE_DEBUG=njre`.

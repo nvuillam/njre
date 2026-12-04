@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased] (beta, main branch content)
 
+- **BREAKING**: Require Node.js >= 22 (needed by `tar` v8)
+- Upgrade `tar` to v8
+- CI: run tests on Node.js 22/24/26
+
 ## [v3.0.1] - 2026-10-31
 
 - Upgrade dependencies
