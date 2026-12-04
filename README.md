@@ -11,7 +11,7 @@
 
 Easily install and use JRE (or JDK) from a Node application. Binaries are downloaded from [Eclipse Temurin / Adoptium](https://adoptium.net/), verified against their SHA-256 checksum, and extracted locally.
 
-- Requires Node.js >= 18
+- Requires Node.js >= 22
 - Only 2 dependencies (`tar` and `yauzl`, for archive extraction) - everything else uses Node.js built-in modules
 
 ## Installation
